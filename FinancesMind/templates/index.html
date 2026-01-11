@@ -35,28 +35,33 @@
     </nav>
 
     <main>
-        <div class="wrapper">
-            <div class="cabecalho_calandario">
-                <p class="data_atual"></p>
-                <div class="icones">
-                <span id="prev" class="material-symbols-rounded">chevron_left</span>
-                <span id="next" class="material-symbols-rounded">chevron_right</span>
+        <div class="diario-container">
+            <h2 class="titulo-diario">Meu diário</h2>
+
+            <div class="wrapper">
+                <div class="cabecalho_calandario">
+                    <p class="data_atual"></p>
+                    <div class="icones">
+                    <span id="prev" class="material-symbols-rounded">chevron_left</span>
+                    <span id="next" class="material-symbols-rounded">chevron_right</span>
+                    </div>
+                </div>
+
+                <div class="calendario">
+                    <ul class="semanas">
+                        <li>Dom</li>
+                        <li>Seg</li>
+                        <li>Ter</li>
+                        <li>Qua</li>
+                        <li>Qui</li>
+                        <li>Sex</li>
+                        <li>Sab</li>
+                    </ul>
+
+                    <ul class="dias"></ul>
                 </div>
             </div>
-
-            <div class="calendario">
-                <ul class="semanas">
-                    <li>Dom</li>
-                    <li>Seg</li>
-                    <li>Ter</li>
-                    <li>Qua</li>
-                    <li>Qui</li>
-                    <li>Sex</li>
-                    <li>Sab</li>
-                </ul>
-
-                <ul class="dias"></ul>
-            </div>
+             <button class="btn-registrar">Fazer registro diário</button>
         </div>
     </main>
 </body>
