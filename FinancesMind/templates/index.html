@@ -1,73 +1,42 @@
-
-
 <!DOCTYPE html>
-
-<html lang="pt-br" dir="ltr">
-
-  <head>
-
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta charset="utf-8">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Calendário Dinâmico</title>
 
     <link rel="stylesheet" href="/FinancesMind/css/style.css">
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
-
-    <script src="/FinancesMind/Java/script.js" defer></script>
-
-  </head>
-
-  <body>
-
+    <script src="/FinancesMind/JS/script.js" defer></script>
+</head>
+<body>
+        
     <div class="wrapper">
+        <header>
+            <p class="data_atual"></p>
+            <div class="icones">
+            <span id="prev" class="material-symbols-rounded">chevron_left</span>
+            <span id="next" class="material-symbols-rounded">chevron_right</span>
+            </div>
+        </header>
 
-      <header>
+        <div class="calendario">
+            <ul class="semanas">
+                <li>Dom</li>
+                <li>Seg</li>
+                <li>Ter</li>
+                <li>Qua</li>
+                <li>Qui</li>
+                <li>Sex</li>
+                <li>Sab</li>
+            </ul>
 
-        <p class="current-date"></p>
-
-        <div class="icons">
-
-          <span id="prev" class="material-symbols-rounded">chevron_left</span>
-
-          <span id="next" class="material-symbols-rounded">chevron_right</span>
-
+            <ul class="dias"></ul>
         </div>
-
-      </header>
-
-      <div class="calendar">
-
-        <ul class="weeks">
-
-          <li>Dom</li>
-
-          <li>Seg</li>
-
-          <li>Ter</li>
-
-          <li>Qua</li>
-
-          <li>Qui</li>
-
-          <li>Sex</li>
-
-          <li>Sab</li>
-
-        </ul>
-
-        <ul class="days"></ul>
-
-      </div>
-
     </div>
-
-    
-
-  </body>
-
+</body>
 </html>
 
         

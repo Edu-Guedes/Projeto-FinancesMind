@@ -1,86 +1,68 @@
-const daysTag = document.querySelector(".days"),
+// seleciona elementos
+const diasElemento = document.querySelector(".dias"),
+dataAtualElemento = document.querySelector(".data_atual"),
+iconesAnteriorProximo = document.querySelectorAll(".icones span");
 
-currentDate = document.querySelector(".current-date"),
+// Obtendo nova data, ano e mês atuais
+let data = new Date(),
+anoAtual = data.getFullYear(),
+mesAtual = data.getMonth();
 
-prevNextIcon = document.querySelectorAll(".icons span");
+// nomes completos dos meses
+const meses = [
+  "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
+  "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"
+];
 
-// getting new date, current year and month
+const renderizarCalendario = () => {
+    let primeiroDiaDoMes = new Date(anoAtual, mesAtual, 1).getDay(), //dias do mes anterior
+        ultimoDiaDoMes = new Date(anoAtual, mesAtual + 1, 0).getDate(), //quantos dias o mês atual tem
+        ultimoDiaDaSemanaDoMes = new Date(anoAtual, mesAtual, ultimoDiaDoMes).getDay(), //qual dia da semana termina o mês
+        ultimoDiaDoMesAnterior = new Date(anoAtual, mesAtual, 0).getDate(); //quantos dias teve o mês anterior
 
-let date = new Date(),
+    let listaDias = "";
 
-currYear = date.getFullYear(),
-
-currMonth = date.getMonth();
-
-// storing full name of all months in array
-
-const months = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho",
-
-              "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
-
-const renderCalendar = () => {
-    let firstDayofMonth = new Date(currYear, currMonth, 1).getDay(),
-        lastDateofMonth = new Date(currYear, currMonth + 1, 0).getDate(),
-        lastDayofMonth = new Date(currYear, currMonth, lastDateofMonth).getDay(),
-        lastDateofLastMonth = new Date(currYear, currMonth, 0).getDate();
-
-    let liTag = "";
-
-    // Dias do mês anterior
-    for (let i = firstDayofMonth; i > 0; i--) {
-        liTag += `<li class="inactive">${lastDateofLastMonth - i + 1}</li>`; 
+    // Dias do mês anterior - Preenche os primeiros espaços do calendário
+    for (let i = primeiroDiaDoMes; i > 0; i--) {
+        listaDias += `<li class="inactive">${ultimoDiaDoMesAnterior - i + 1}</li>`;
     }
 
     // Dias do mês atual
-    for (let i = 1; i <= lastDateofMonth; i++) {
-        let isToday =
-            i === date.getDate() &&
-            currMonth === new Date().getMonth() &&
-            currYear === new Date().getFullYear()
+    for (let dia = 1; dia <= ultimoDiaDoMes; dia++) {
+        let ehHoje = //destacar o dia de hoje no calendário
+            dia === data.getDate() &&
+            mesAtual === new Date().getMonth() &&
+            anoAtual === new Date().getFullYear()
                 ? "active"
                 : "";
 
-        liTag += `<li class="${isToday}">${i}</li>`;
+        listaDias += `<li class="${ehHoje}">${dia}</li>`;
     }
 
-    // Dias do próximo mês
-    for (let i = lastDayofMonth; i < 6; i++) {
-        liTag += `<li class="inactive">${i - lastDayofMonth + 1}</li>`;
+    // Dias do próximo mês - Completa a última semana do calendário
+    for (let i = ultimoDiaDaSemanaDoMes; i < 6; i++) {
+        listaDias += `<li class="inactive">${i - ultimoDiaDaSemanaDoMes + 1}</li>`;
     }
 
-    currentDate.innerText = `${months[currMonth]} ${currYear}`;
-    daysTag.innerHTML = liTag;
+    dataAtualElemento.innerText = `${meses[mesAtual]} ${anoAtual}`;
+    diasElemento.innerHTML = listaDias;
 };
 
+renderizarCalendario();
 
-renderCalendar();
+// Navegação entre meses
+iconesAnteriorProximo.forEach(icone => {
+    icone.addEventListener("click", () => { //Adiciona um evento de clique a cada ícone
+        mesAtual = icone.id === "prev" ? mesAtual - 1 : mesAtual + 1;
 
-prevNextIcon.forEach(icon => { // getting prev and next icons
-
-    icon.addEventListener("click", () => { // adding click event on both icons
-
-        // if clicked icon is previous icon then decrement current month by 1 else increment it by 1
-
-        currMonth = icon.id === "prev" ? currMonth - 1 : currMonth + 1;
-
-        if(currMonth < 0 || currMonth > 11) { // if current month is less than 0 or greater than 11
-
-            // creating a new date of current year & month and pass it as date value
-
-            date = new Date(currYear, currMonth, new Date().getDate());
-
-            currYear = date.getFullYear(); // updating current year with new date year
-
-            currMonth = date.getMonth(); // updating current month with new date month
-
+        if (mesAtual < 0 || mesAtual > 11) {
+            data = new Date(anoAtual, mesAtual, new Date().getDate());
+            anoAtual = data.getFullYear();
+            mesAtual = data.getMonth();
         } else {
-
-            date = new Date(); // pass the current date as date value
-
+            data = new Date();
         }
 
-        renderCalendar(); // calling renderCalendar function
-
+        renderizarCalendario();
     });
-
 });

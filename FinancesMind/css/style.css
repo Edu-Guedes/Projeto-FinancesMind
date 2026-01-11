@@ -1,206 +1,122 @@
-
-
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
 
 *{
-
   margin: 0;
-
   padding: 0;
-
   box-sizing: border-box;
-
   font-family: 'Poppins', sans-serif;
-
 }
 
 body{
-
   display: flex;
-
   align-items: center;
-
   padding: 0 10px;
-
   justify-content: center;
-
   min-height: 100vh;
-
-  background: #FFDEAD;
-
+  background: #FFF6E8;
 }
 
 .wrapper{
-
   width: 450px;
-
   background: #fff;
-
   border-radius: 10px;
-
   box-shadow: 0 15px 40px rgba(0,0,0,0.12);
-
 }
 
 .wrapper header{
-
   display: flex;
-
   align-items: center;
-
   padding: 25px 30px 10px;
-
   justify-content: space-between;
-
 }
 
-header .icons{
-
+header .icones{
   display: flex;
-
 }
 
-header .icons span{
-
+header .icones span{
   height: 38px;
-
   width: 38px;
-
   margin: 0 1px;
-
   cursor: pointer;
-
   color: #878787;
-
   text-align: center;
-
   line-height: 38px;
-
   font-size: 1.9rem;
-
   user-select: none;
-
   border-radius: 50%;
-
 }
 
-.icons span:last-child{
-
+.icones span:last-child{
   margin-right: -10px;
-
 }
 
-header .icons span:hover{
-
+header .icones span:hover{
   background: #f2f2f2;
-
 }
 
-header .current-date{
-
+header .data_atual{
   font-size: 1.45rem;
-
   font-weight: 500;
-
 }
 
-.calendar{
-
+.calendario{
   padding: 20px;
-
 }
 
-.calendar ul{
-
+.calendario ul{
   display: flex;
-
   flex-wrap: wrap;
-
   list-style: none;
-
   text-align: center;
-
 }
 
-.calendar .days{
-
+.calendario .dias{
   margin-bottom: 20px;
-
 }
 
-.calendar li{
-
+.calendario li{
   color: #333;
-
   width: calc(100% / 7);
-
   font-size: 1.07rem;
-
 }
 
-.calendar .weeks li{
-
+.calendario .semanas li{
   font-weight: 500;
-
   cursor: default;
-
 }
 
-.calendar .days li{
-
+.calendario .dias li{
   z-index: 1;
-
   cursor: pointer;
-
   position: relative;
-
   margin-top: 30px;
-
 }
 
-.days li.inactive{
-
+.dias li.inactive{
   color: #aaa;
-
 }
 
-.days li.active{
-
-  color: #fff;
-
+.dias li.active{
+  color: black;
 }
 
-.days li::before{
-
+.dias li::before{
   position: absolute;
-
   content: "";
-
   left: 50%;
-
   top: 50%;
-
   height: 40px;
-
   width: 40px;
-
   z-index: -1;
-
   border-radius: 50%;
-
   transform: translate(-50%, -50%);
-
 }
 
-.days li.active::before{
-
-  background: #FFDEAD;
-
+.dias li.active::before{
+  border: 1px dotted black;
 }
 
-.days li:not(.active):hover::before{
-
+.dias li:not(.active):hover::before{
   background: #f2f2f2;
 }
-
-        
